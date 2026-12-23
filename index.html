@@ -2407,27 +2407,27 @@ const testo = (r, x, y, corpo, passo, stile, colore) => r.forEach((t, i) => scri
 function quiz(pagina, t = pagina === 'quiz' ? 0 : 9) {
   const sol = pagina === 'soluzione', sett = val('settimana'), giusta = val('giusta'), v = citazione($('versetto').value), rif = val('riferimento');
   c.fillStyle = AZZURRO; c.fillRect(0, 0, 1080, 1920);
-  if (leggiDisegno()) disegnaFoglio('quiz', 1075, 500, (sol ? 23 : 11) + Math.floor(t * 4) % 3, 8, t, sol);
-  else { scrivi('Qui comparirà il tuo disegno', 86, 1300, `500 42px ${B}`, '#6B7F9E'); avvisi.push(['Manca il disegno: descrivilo e incolla la risposta dell’assistente.', 1]); }
+  if (leggiDisegno()) disegnaFoglio('quiz', 1315, 500, (sol ? 23 : 11) + Math.floor(t * 4) % 3, 8, t, sol);
+  else { scrivi('Qui comparirà il tuo disegno', 86, 1540, `500 42px ${B}`, '#6B7F9E'); avvisi.push(['Manca il disegno: descrivilo e incolla la risposta dell’assistente.', 1]); }
   if (!sol) {
-    if (sett) scrivi('Settimana: ' + sett, 86, 298, `500 36px ${B}`, BLU);
-    scrivi('#BiblioQuiz', 80, 462, `800 172px ${B}`, BLU, 'left', -6);
+    if (sett) scrivi('Settimana: ' + sett, 86, 216, `500 36px ${B}`, BLU);
+    scrivi('#BiblioQuiz', 80, 376, `800 172px ${B}`, BLU, 'left', -6);
     const s = adatta(val('sottotitolo'), n => `400 ${n}px ${L}`, 46, 40, 900, 1, 'Sottotitolo');
-    testo(s.r, 86, 504, s.corpo, 1.35, `400 ${s.corpo}px ${L}`, TESTO);
+    testo(s.r, 86, 416, s.corpo, 1.35, `400 ${s.corpo}px ${L}`, TESTO);
   } else {
-    scrivi('#BiblioQuiz, la soluzione', 86, 298, `600 36px ${B}`, BLU);
-    if (sett) scrivi('Settimana: ' + sett, 1000, 298, `500 36px ${B}`, BLU, 'right');
-    const g = adatta(giusta || 'La risposta', n => `800 ${n}px ${B}`, 190, 100, 910, 1, 'Risposta giusta');
-    let y = 318; testo(g.r, 80, y, g.corpo, 1, `800 ${g.corpo}px ${B}`, BLU); y += g.corpo + 46;
-    const q = adatta((v || '«Il versetto»') + '.', n => `italic 500 ${n}px ${L}`, 54, 42, 890, 4, 'Versetto');
+    scrivi('#BiblioQuiz, la soluzione', 86, 216, `600 36px ${B}`, BLU);
+    if (sett) scrivi('Settimana: ' + sett, 1000, 216, `500 36px ${B}`, BLU, 'right');
+    const g = adatta(giusta || 'La risposta', n => `800 ${n}px ${B}`, 220, 100, 910, 1, 'Risposta giusta');
+    let y = 242; testo(g.r, 80, y, g.corpo, 1, `800 ${g.corpo}px ${B}`, BLU); y += g.corpo + 46;
+    const q = adatta((v || '«Il versetto»') + '.', n => `italic 500 ${n}px ${L}`, 66, 42, 900, 4, 'Versetto');
     testo(q.r, 86, y, q.corpo, 1.35, `italic 500 ${q.corpo}px ${L}`, TESTO); y += q.r.length * q.corpo * 1.35 + 12;
     scrivi(rif || 'Riferimento', 86, y + 36, `600 38px ${B}`, BLU); y += 74;
-    const s = adatta(val('spiega') || 'La spiegazione in due o tre frasi.', n => `400 ${n}px ${L}`, 44, 38, 890, 5, 'Spiegazione');
+    const s = adatta(val('spiega') || 'La spiegazione in due o tre frasi.', n => `400 ${n}px ${L}`, 54, 38, 900, 5, 'Spiegazione');
     testo(s.r, 86, y, s.corpo, 1.42, `400 ${s.corpo}px ${L}`, TESTO); y += s.r.length * s.corpo * 1.42 + 20;
     if (val('domani')) { const d = adatta(val('domani'), n => `600 ${n}px ${B}`, 42, 34, 890, 1, 'Frase per domani'); testo(d.r, 86, y, d.corpo, 1, `600 ${d.corpo}px ${B}`, BLU); y += 50; }
-    if (y > 1078) avvisi.push(['La soluzione arriva sopra il disegno: accorcia il versetto o la spiegazione.', 1]);
+    if (y > 1318) avvisi.push(['La soluzione arriva sopra il disegno: accorcia il versetto o la spiegazione.', 1]);
   }
-  if (logoColori.naturalWidth) { c.globalCompositeOperation = 'multiply'; c.drawImage(logoColori, 788, 1408, 230, 230); c.globalCompositeOperation = 'source-over'; }
+  if (logoColori.naturalWidth) { c.globalCompositeOperation = 'multiply'; c.drawImage(logoColori, 788, 1648, 230, 230); c.globalCompositeOperation = 'source-over'; }
   const sbagliate = opzioni();
   if (!val('domanda') || !giusta) avvisi.push(['Mancano la domanda o la risposta giusta.', 1]);
   if (sbagliate.length < 2 || sbagliate.length > 3) avvisi.push(['Scrivi due o tre risposte sbagliate, una per riga.', 1]);

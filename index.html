@@ -2649,12 +2649,14 @@ $('copia-sticker').addEventListener('click', () => copia(sticker(), 'Domanda e r
 const copia = async (t, detto) => { try { await navigator.clipboard.writeText(t); $('copiato').textContent = detto; } catch { $('copiato').textContent = 'Il telefono non permette la copia automatica: seleziona il testo e copialo.'; } };
 $('copia').addEventListener('click', () => copia(pulisciTesto($('didascalia').value) + '\n\n' + tag(), 'Didascalia copiata.'));
 const pulisciTesto = s => s.trim().split('\n').map(pulisci).join('\n');
+// Sintesi di docs/regole-italiano.md
+const ITALIANO = 'Italiano corretto: niente virgola davanti a «e» quando il soggetto è lo stesso, né tra soggetto e verbo; i due punti una sola volta per frase; «ed» e «ad» solo davanti alla stessa vocale; niente lineette e niente frasi a effetto del tipo «non è questo, è quello».';
 $('istruzioni').addEventListener('click', () => {
   const tipo = scelta('tipo'), v = i => pulisci($(i).value) || '[da completare]';
   if (tipo === 'quiz') return copia(`Aiutami a preparare un quiz biblico per le storie Instagram della Chiesa Evangelica Pentecostale ADI Savigliano.
 Tema della settimana: ${v('settimana')}. Versetto (Riveduta 2020): ${citazione($('versetto').value) || '[da completare]'} (${v('riferimento')}).
 Proponi: una domanda breve; una sola risposta giusta, che si trovi nel versetto; tre risposte sbagliate ma credibili; una spiegazione di 2 frasi semplici, al massimo 200 caratteri.
-Regole: ogni risposta di 3-4 parole al massimo; parole semplici, adatte anche a chi non conosce la Bibbia; niente domande a trabocchetto; non citare altri versetti; niente polemiche verso altre confessioni.`, 'Istruzioni copiate: incollale nell’assistente.');
+Regole: ogni risposta di 3-4 parole al massimo; parole semplici, adatte anche a chi non conosce la Bibbia; niente domande a trabocchetto; non citare altri versetti; niente polemiche verso altre confessioni. ${ITALIANO}`, 'Istruzioni copiate: incollale nell’assistente.');
   copia(`Scrivi la didascalia Instagram per la Chiesa Evangelica Pentecostale ADI Savigliano.
 ${tipo === 'snap' ? `Rubrica: BibliaSnap, una parola della Bibbia. Parola: ${v('parola')}. Tema della settimana: ${v('settimana')}. Versetto (Riveduta 2020): ${citazione($('versetto').value) || '[da completare]'} (${v('riferimento')}). Significato: ${v('significato')}
 Struttura: la parola, una spiegazione in 2-4 frasi, il riferimento biblico, un invito finale. Non aggiungere significati ebraici o greci che non ti ho dato.` : tipo === 'versetto' ? `Post con il solo versetto. Versetto (Riveduta 2020): ${citazione($('versetto').value) || '[da completare]'} (${v('riferimento')}).
@@ -2666,6 +2668,7 @@ Regole:
 - Tono caldo, diretto e rispettoso. Niente enfasi, toni da pubblicità o polemiche verso altre confessioni.
 - Usa solo il versetto che ti ho dato, parola per parola. Non citarne altri e non trasformarlo in una promessa personale fuori contesto.
 - Virgolette basse «», al massimo 3 emoji, niente hashtag, niente nomi di persone.
+- ${ITALIANO}
 Rispondi solo con la didascalia.`, 'Istruzioni copiate: incollale nell’assistente.');
 });
 try { const s = JSON.parse(localStorage.getItem('crea-grafica') || '{}'); for (const i of CAMPI) if (s[i]) $(i).value = s[i]; disegni = s.disegni || (s.codice ? { quiz: { idea: s.idea || '', codice: s.codice } } : {}); mettiDisegno('oasi'); } catch {}
